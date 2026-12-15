@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "RSVP Reader",
+  "version": "1.0.0",
+  "description": "Speed read selected text one word at a time, with optional local AI summarize, explain and rewrite.",
+  "permissions": ["contextMenus", "scripting", "activeTab", "storage", "offscreen"],
+  "optional_host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": ["src/shared.js", "src/background.js"]
+  },
+  "action": {
+    "default_title": "Speed read selection (Alt+V)",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "options_ui": { "page": "src/options.html", "open_in_tab": true },
+  "commands": {
+    "read-selection": {
+      "suggested_key": { "default": "Alt+V" },
+      "description": "Speed read the selected text"
+    },
+    "rewrite-selection": {
+      "suggested_key": { "default": "Alt+R" },
+      "description": "Rewrite the selected text"
+    },
+    "summarize-selection": { "description": "Summarize the selected text" },
+    "eli5-selection": { "description": "Explain the selected text like I'm 5" }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rsvp-reader@rsvp-reader",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

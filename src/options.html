@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RSVP Reader settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../icons/48.png" alt="" width="32" height="32" />
+        <h1>RSVP Reader</h1>
+      </header>
+
+      <section>
+        <h2>Reader</h2>
+        <label class="field">
+          <span>Speed</span>
+          <input type="range" id="wpm" min="100" max="1200" step="25" />
+          <output id="wpm-value"></output>
+        </label>
+        <label class="field">
+          <span>Words per frame</span>
+          <select id="chunk">
+            <option value="1">1 word</option>
+            <option value="2">2 words</option>
+            <option value="3">3 words</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Font size</span>
+          <input type="range" id="fontSize" min="24" max="72" step="4" />
+          <output id="fontSize-value"></output>
+        </label>
+        <label class="field">
+          <span>Theme</span>
+          <select id="theme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h2>AI actions</h2>
+        <p class="hint">
+          Summarize, Explain like I'm 5 and Rewrite need a language model. Speed reading works without one.
+        </p>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="provider" value="none" />
+            <span><strong>Off</strong><small>Speed reading only. AI items are hidden from the menu.</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="provider" value="local" />
+            <span><strong>Local server</strong><small>LM Studio or Ollama running on this computer.</small></span>
+          </label>
+          <label class="choice" id="builtin-choice">
+            <input type="radio" name="provider" value="builtin" />
+            <span><strong>Browser built-in</strong><small id="builtin-note">Chrome's on-device Gemini Nano.</small></span>
+          </label>
+        </div>
+
+        <div id="local-panel" class="panel" hidden>
+          <div class="presets">
+            <span>Preset:</span>
+            <button type="button" data-preset="http://localhost:1234/v1">LM Studio</button>
+            <button type="button" data-preset="http://localhost:11434/v1">Ollama</button>
+          </div>
+          <label class="field">
+            <span>Server URL</span>
+            <input type="url" id="baseUrl" spellcheck="false" />
+          </label>
+          <div class="row">
+            <button type="button" id="connect" class="primary">Connect</button>
+            <span id="local-status" class="status"></span>
+          </div>
+          <label class="field">
+            <span>Model</span>
+            <select id="model"><option value="">First available</option></select>
+          </label>
+          <label class="field">
+            <span>Creativity</span>
+            <input type="range" id="temperature" min="0" max="1" step="0.1" />
+            <output id="temperature-value"></output>
+          </label>
+        </div>
+
+        <div id="builtin-panel" class="panel" hidden>
+          <div class="row">
+            <button type="button" id="download" class="primary" hidden>Download model</button>
+            <span id="builtin-status" class="status"></span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Shortcuts</h2>
+        <p class="hint">
+          <kbd>Alt</kbd>+<kbd>V</kbd> speed read, <kbd>Alt</kbd>+<kbd>R</kbd> rewrite. Summarize and Explain have no
+          default key. Change them at <code>chrome://extensions/shortcuts</code> (in Firefox: Add-ons page, gear menu,
+          Manage Extension Shortcuts).
+        </p>
+      </section>
+    </main>
+    <script src="shared.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
