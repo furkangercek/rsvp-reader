@@ -54,7 +54,7 @@ Firefox only keeps extensions permanently when Mozilla has signed them.
 | <kbd>Up</kbd> / <kbd>Down</kbd> | Faster / slower (25 wpm steps) |
 | <kbd>Esc</kbd> | Close |
 
-You can drag the card by its title bar. Clicking the toolbar icon with nothing selected reads the main article on the page.
+You can drag the card by its title bar. Pressing <kbd>Alt</kbd>+<kbd>V</kbd> with nothing selected reads the main article on the page. Clicking the toolbar icon opens the settings.
 
 **Local Markdown files:** in Chromium browsers, open the extension's **Details** and turn on **Allow access to file URLs**, then open `.md` files in the browser. Markdown formatting is removed before reading.
 
@@ -66,7 +66,7 @@ You can drag the card by its title bar. Clicking the toolbar icon with nothing s
 
 Skip this section if you only want speed reading. The AI menu items stay hidden until you pick a provider.
 
-Open the settings page: right-click the toolbar icon and choose **Options**, or click the sliders icon on the card. Then pick one option below.
+Open the settings page: click the RSVP Reader icon in the toolbar, or the sliders icon on the card. Then pick one option below.
 
 ### Option A: LM Studio (recommended, works in every browser)
 

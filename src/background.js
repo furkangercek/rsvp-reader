@@ -55,9 +55,7 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
   if (target?.id) await openCard(target.id, action, await pageSelection(target.id));
 });
 
-chrome.action.onClicked.addListener(async (tab) => {
-  if (tab?.id) await openCard(tab.id, 'read', await pageSelection(tab.id));
-});
+chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 
 chrome.runtime.onMessage.addListener((message) => {
   if (message?.type === 'open-settings') chrome.runtime.openOptionsPage();
