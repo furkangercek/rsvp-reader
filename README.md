@@ -2,6 +2,8 @@
 
 Speed read any selected text one word at a time, right where you are, in Chrome, Brave, Edge, Firefox and other browsers.
 
+![RSVP Reader demo: Explain like I'm 5, speed reading the answer, and Rewrite](docs/demo.gif)
+
 Optional AI actions run on a model on your own computer:
 
 - **Summarize**: the selected text as a few short bullet points.
