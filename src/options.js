@@ -61,8 +61,10 @@ async function refreshModels() {
     if (ids.length) setStatus('local-status', `Connected. ${ids.length} model${ids.length > 1 ? 's' : ''} found.`, 'ok');
     else setStatus('local-status', 'Connected, but no chat models found. Download one first.', 'error');
   } catch (error) {
-    const hint = /403/.test(error.message) ? ' Ollama needs OLLAMA_ORIGINS set, see the README.' : ' Is the server running?';
-    setStatus('local-status', `Cannot reach ${base}.${hint}`, 'error');
+    const message = /403/.test(error.message)
+      ? `Cannot reach ${base}. Ollama needs OLLAMA_ORIGINS set, see the README.`
+      : rsvpUnreachableMessage(base);
+    setStatus('local-status', message, 'error');
   }
 }
 

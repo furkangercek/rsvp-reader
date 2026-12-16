@@ -80,6 +80,11 @@
             <span>Model</span>
             <select id="model"><option value="">First available</option></select>
           </label>
+          <p class="hint">
+            A loaded model holds about its file size in GPU memory or RAM, even while idle, until the server unloads
+            it. If your computer is short on memory or answers are slow, choose a smaller model, for example a 4B one
+            instead of a 12B one.
+          </p>
           <label class="field">
             <span>Creativity</span>
             <input type="range" id="temperature" min="0" max="1" step="0.1" />
