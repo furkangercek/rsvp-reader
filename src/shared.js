@@ -49,6 +49,14 @@ function rsvpMessages(action, text, model) {
   ];
 }
 
+function rsvpUnreachableMessage(baseUrl) {
+  return (
+    `Cannot reach ${baseUrl}. Start the server first. ` +
+    'LM Studio: run "lms server start" or switch the server on in the Developer tab (opening the app is not enough). ' +
+    'Ollama: open the app or run "ollama serve".'
+  );
+}
+
 function rsvpOriginPattern(baseUrl) {
   const url = new URL(baseUrl);
   return `${url.protocol}//${url.hostname}/*`;

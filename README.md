@@ -129,7 +129,7 @@ Keyboard shortcuts: <kbd>Alt</kbd>+<kbd>R</kbd> rewrites the selection. Summariz
 
 | Problem | Fix |
 | --- | --- |
-| "Cannot reach http://localhost:1234/v1" | Start the LM Studio server (Developer tab) or Ollama. |
+| "Cannot reach http://localhost:1234/v1" | Start the server. LM Studio: run `lms server start` or switch the server on in the Developer tab; opening the app is not enough. Ollama: open the app or run `ollama serve`. |
 | "No access to ... yet" | Open settings and click **Connect**, then allow access. |
 | "Server error 403" with Ollama | Set `OLLAMA_ORIGINS` as described in Option B and restart Ollama. |
 | Long texts fail with a context length error | In LM Studio, raise the model's **Context Length** (for example to 8192) in its load settings. |

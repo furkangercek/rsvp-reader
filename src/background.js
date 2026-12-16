@@ -133,9 +133,7 @@ chrome.runtime.onConnect.addListener((port) => {
 
 function describeError(error, settings) {
   if (error instanceof AiError) return error.message;
-  if (error.name === 'TypeError') {
-    return `Cannot reach ${settings.baseUrl}. Make sure LM Studio or Ollama is running and its server is started.`;
-  }
+  if (error.name === 'TypeError') return rsvpUnreachableMessage(settings.baseUrl);
   return error.message || String(error);
 }
 
